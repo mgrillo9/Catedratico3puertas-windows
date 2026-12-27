@@ -8,10 +8,10 @@ Tres programas para fotos de autos, en una sola ventana. Portable, para Windows 
 
 ## Cómo probarlo
 
-1. Bajá el ZIP de [Releases](https://github.com/mgrillo9/catedratico-3-puertas/releases) y descomprimilo entero en una ruta corta, como `C:\Catedratico`. No uses Code > Download ZIP: puede traer vacíos los modelos de IA. También podés clonarlo con [Git LFS](https://git-lfs.com) instalado:
+1. Bajá el ZIP de [Releases](https://github.com/mgrillo9/Catedratico3puertas-windows/releases) y descomprimilo entero en una ruta corta, como `C:\Catedratico`. No uses Code > Download ZIP: puede traer vacíos los modelos de IA. También podés clonarlo con [Git LFS](https://git-lfs.com) instalado:
 
    ```
-   git clone https://github.com/mgrillo9/catedratico-3-puertas.git C:\Catedratico
+   git clone https://github.com/mgrillo9/Catedratico3puertas-windows.git C:\Catedratico
    ```
 
 2. Abrí `Catedratico3Puertas.exe`. Los `.exe` no están firmados: si Windows avisa, «Más información» > «Ejecutar de todas formas».
