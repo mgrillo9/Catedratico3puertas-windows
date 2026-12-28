@@ -312,6 +312,6 @@ class Settings:
         try:
             os.makedirs(os.path.dirname(self.PATH), exist_ok=True)
             with open(self.PATH, "w", encoding="utf-8") as f:
-                json.dump(asdict(self), f, indent=1, ensure_ascii=False)
+                json.dump(asdict(self), f, indent=1)
         except OSError:
             pass

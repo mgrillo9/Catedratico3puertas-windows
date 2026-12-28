@@ -21,10 +21,18 @@ def N_(texto):
     return texto
 
 
+def visible(texto):
+    """Un nombre de archivo para mostrar. En Linux puede no ser UTF-8 (discos viejos) y ni GTK ni la terminal
+    lo aceptan: la parte ilegible sale como «�». Solo para mostrar: para abrir el archivo va la ruta original."""
+    return texto.encode("utf-8", "surrogateescape").decode("utf-8", "replace")
+
+
 def _(texto, **valores):
     if actual() == "en":
         texto = EN.get(texto, texto)
-    return texto.format(**valores) if valores else texto
+    if valores:
+        texto = texto.format(**{k: visible(v) if isinstance(v, str) else v for k, v in valores.items()})
+    return texto
 
 
 def plural(n, uno, varios):

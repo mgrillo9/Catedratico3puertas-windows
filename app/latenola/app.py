@@ -17,7 +17,7 @@ gi.require_version("Gdk", "4.0")
 from gi.repository import Gdk, Gio, GLib, GObject, Gtk, Pango
 
 from catedratico import equipo, sistema, ventana
-from catedratico.idioma import N_, _, fecha, plural
+from catedratico.idioma import N_, _, fecha, plural, visible
 from catedratico.programas import POR_CLAVE
 
 from . import buscar
@@ -102,7 +102,7 @@ class Vista(ventana.Pagina):
         """Tras cambiar el idioma: la lista, las tildes, el filtro y el avance como estaban."""
         if not self.folder:
             return
-        self.subtitle.set_text(self.folder)
+        self.subtitle.set_text(visible(self.folder))
         self.subtitle.set_visible(True)
         self.stack.set_visible_child_name("principal")
         self.search.set_text(self.search_text)
@@ -127,7 +127,8 @@ class Vista(ventana.Pagina):
         content.append(Gtk.Label(label=_("Elegir carpeta…")))
         open_btn.set_child(content)
         open_btn.connect("clicked", self.on_pick_folder)
-        header.pack_start(open_btn)
+        self.acciones = Gtk.Box(css_classes=["acciones"])
+        self.acciones.append(open_btn)
         titles = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, valign=Gtk.Align.CENTER)
         titles.append(Gtk.Label(label=self.nombre, css_classes=["title"]))
         self.subtitle = Gtk.Label(css_classes=["dim-label", "chico"], ellipsize=Pango.EllipsizeMode.START,
@@ -285,7 +286,7 @@ class Vista(ventana.Pagina):
             box.set_css_classes(["grupo"])
             check.set_visible(False)
             icon.set_from_icon_name("edit-copy-symbolic")
-            name.set_text(g.name)
+            name.set_text(visible(g.name))
             badge.set_text(buscar.describe(g))
             badge.set_css_classes(["estado", g.state])
             size.set_text(GLib.format_size(g.size))
@@ -307,7 +308,7 @@ class Vista(ventana.Pagina):
                                    _("Tiene un contenido que no se repite: no se puede mandar a la papelera"))
             icon.set_from_icon_name(file_icon(f.path))
             folder = os.path.relpath(os.path.dirname(f.path), self.folder)
-            name.set_text(_("(suelta, arriba)") if folder == "." else folder + os.sep)
+            name.set_text(_("(suelta, arriba)") if folder == "." else visible(folder) + os.sep)
             parts, css = [], ["chico"]
             if f.error:
                 parts, css = [_("no se pudo leer")], ["chico", "distintas"]
@@ -322,7 +323,7 @@ class Vista(ventana.Pagina):
             badge.set_css_classes(css)
             size.set_text(GLib.format_size(f.size))
             date.set_text(fecha(f.mtime))
-            box.set_tooltip_text(f.path + (f"\n⚠ {f.error}" if f.error else ""))
+            box.set_tooltip_text(visible(f.path) + (f"\n⚠ {f.error}" if f.error else ""))
         box.binding = False
 
     def _matches(self, row):
@@ -376,8 +377,8 @@ class Vista(ventana.Pagina):
         for b in (self.mark_btn, self.unmark_btn, self.prefer_btn, self.prefer_clear):
             b.set_sensitive(ready)
         if self.prefer:
-            self.prefer_label.set_text(_("Se conservan: ") + (sistema.ruta_relativa(self.prefer, self.folder)
-                                                            if self.folder else self.prefer))
+            self.prefer_label.set_text(_("Se conservan: ") + visible(
+                sistema.ruta_relativa(self.prefer, self.folder) if self.folder else self.prefer))
         else:
             self.prefer_label.set_text(_("Preferir una carpeta…"))
         one = self.cfg.mode == "una"  # la carpeta preferida solo cuenta al dejar una sola copia
@@ -498,7 +499,7 @@ class Vista(ventana.Pagina):
             reasons = {m for _g, _f, m in errors}
             why = f" ({next(iter(reasons))})" if len(reasons) == 1 else ""
             msg += f" ⚠ {plural(len(errors), _('no se pudo'), _('no se pudieron'))}{why}."
-            tip = "\n".join(f"{os.path.relpath(f.path, self.folder)}: {m}" for _g, f, m in errors[:30])
+            tip = "\n".join(f"{visible(os.path.relpath(f.path, self.folder))}: {visible(m)}" for _g, f, m in errors[:30])
         if not self.groups:
             self.cleaned = True
             self.none_label.set_text(self._empty_text())
@@ -535,7 +536,7 @@ class Vista(ventana.Pagina):
         self.groups, self.rows_of = [], {}
         self.to_compare = self.compared = 0
         self.store.remove_all()
-        self.subtitle.set_text(folder)
+        self.subtitle.set_text(visible(folder))
         self.subtitle.set_visible(True)
         self.stack.set_visible_child_name("principal")
         self.results.set_visible_child_name("nada")
@@ -662,11 +663,11 @@ def cli(folder, mode):
             buscar.compare(g)
         buscar.auto_mark(g, root, mode)
     for g in sorted(groups, key=lambda g: g.key):
-        print(f"{g.name}  —  {buscar.describe(g)}")
+        print(f"{visible(g.name)}  —  {buscar.describe(g)}")
         for f in g.files:
             tag = " [" + _("versión {letra}", letra=f.version) + "]" if g.state == "mezcla" else ""
             mark = _(" → papelera") if f.trash else ""
-            print(f"    {os.path.relpath(f.path, folder)}  {GLib.format_size(f.size)}  {fecha(f.mtime)}{tag}{mark}"
+            print(f"    {visible(os.path.relpath(f.path, folder))}  {GLib.format_size(f.size)}  {fecha(f.mtime)}{tag}{mark}"
                   + (f"  ⚠ {f.error}" if f.error else ""))
     print(_("{nombres} entre {total} archivos · copias idénticas de más: {peso} · {segundos:.1f} s",
             nombres=plural(len(groups), _("nombre repetido"), _("nombres repetidos")), total=total,

@@ -15,7 +15,7 @@ gi.require_version("Graphene", "1.0")
 from gi.repository import Gdk, Gio, GLib, GObject, Graphene, Gtk, Pango
 
 from catedratico import sistema, ventana
-from catedratico.idioma import N_, _, duracion, plural
+from catedratico.idioma import N_, _, duracion, plural, visible
 from catedratico.programas import POR_CLAVE
 
 from . import ia
@@ -122,7 +122,7 @@ class Column:
         it = e.item
         pic, name, tag = box.parts
         pic.set_paintable(e.get_texture())
-        name.set_text(os.path.basename(it.path))
+        name.set_text(visible(os.path.basename(it.path)))
         pct = round((it.prob or 0) * 100)
         if it.manual is not None:
             tag.set_text(_("elegida a mano"))
@@ -130,9 +130,9 @@ class Column:
         else:
             tag.set_text(_("auto {pct}%", pct=pct))
             tag.set_css_classes(["chico", "tag-auto" if self.cars else "dim-label"])
-        tip = [it.rel, _("La IA dice: {pct}% auto (se parece a «{frase}»)", pct=pct, frase=it.phrase)]
+        tip = [visible(it.rel), _("La IA dice: {pct}% auto (se parece a «{frase}»)", pct=pct, frase=it.phrase)]
         if it.companions:
-            tip.append(_("Va junto con: ") + ", ".join(os.path.basename(c) for c in it.companions))
+            tip.append(_("Va junto con: ") + ", ".join(visible(os.path.basename(c)) for c in it.companions))
         tip.append(GLib.format_size(it.size))
         tip.append(_("Doble click: pasar a la otra columna · Click derecho: abrir"))
         box.set_tooltip_text("\n".join(tip))
@@ -329,7 +329,7 @@ class Vista(ventana.Pagina):
         """Tras cambiar el idioma: las columnas y el avance como estaban."""
         if not self.folder:
             return
-        self.subtitle.set_text(self.folder)
+        self.subtitle.set_text(visible(self.folder))
         self.subtitle.set_visible(True)
         self.stack.set_visible_child_name("principal")
         self.regroup()
@@ -354,7 +354,8 @@ class Vista(ventana.Pagina):
         content.append(Gtk.Label(label=_("Elegir carpeta…")))
         open_btn.set_child(content)
         open_btn.connect("clicked", self.on_pick_folder)
-        header.pack_start(open_btn)
+        self.acciones = Gtk.Box(css_classes=["acciones"])
+        self.acciones.append(open_btn)
 
         title_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, valign=Gtk.Align.CENTER)
         title_box.append(Gtk.Label(label=self.nombre, css_classes=["title"]))
@@ -518,7 +519,7 @@ class Vista(ventana.Pagina):
         self.pending = self.total = self.ignored = 0
         self.cfg.last_src = folder
         self.cfg.save()
-        self.subtitle.set_text(folder)
+        self.subtitle.set_text(visible(folder))
         self.subtitle.set_visible(True)
         self.open_dest_btn.set_visible(False)
         self.stack.set_visible_child_name("principal")
@@ -603,7 +604,7 @@ class Vista(ventana.Pagina):
         if self.ignored:
             extra.append(_("{archivos} que no son fotos quedan como están",
                            archivos=plural(self.ignored, _("archivo"), _("archivos"))))
-        tip = "\n".join(f"{it.rel}: {it.error}" for it in self.errors[:30]) or None
+        tip = "\n".join(f"{visible(it.rel)}: {visible(it.error)}" for it in self.errors[:30]) or None
         self.set_status(" · ".join([msg + _(" Revisá las columnas antes de seguir.")] + extra), tip)
         if not stopped and not self.a_la_vista():
             note = Gio.Notification.new(_("{programa} terminó", programa=self.nombre))
@@ -801,7 +802,7 @@ class Vista(ventana.Pagina):
             why = f" ({next(iter(reasons))})" if len(reasons) == 1 else ""
             msg += _(" ⚠ {cuantas}{motivo}: quedan en la columna.", motivo=why,
                      cuantas=plural(len(errors), _("no se pudo"), _("no se pudieron")))
-            tip = "\n".join(f"{it.rel}: {m}" for it, m in errors[:30])
+            tip = "\n".join(f"{visible(it.rel)}: {visible(m)}" for it, m in errors[:30])
         if not self.col_cars.store.get_n_items() and not self.col_rest.store.get_n_items():
             msg += _(" Ya no quedan fotos por ordenar.")
         self.set_status(msg, tip)
@@ -828,9 +829,9 @@ def cli(args):
         with lock:
             count[0] += 1
             if it.error:
-                print(f"ERROR  {it.rel}: {it.error}", flush=True)
+                print(f"ERROR  {visible(it.rel)}: {visible(it.error)}", flush=True)
             else:
-                print(f"{_('AUTO ') if it.prob >= args.umbral else _('resto')} {it.prob * 100:5.1f}%  {it.rel}", flush=True)
+                print(f"{_('AUTO ') if it.prob >= args.umbral else _('resto')} {it.prob * 100:5.1f}%  {visible(it.rel)}", flush=True)
             if count[0] == len(items):
                 done.set()
 
