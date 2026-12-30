@@ -1,22 +1,53 @@
-# Catedrático 3 Puertas (beta)
+# Catedrático 3 Puertas for Windows (pre-release)
 
-Tres programas para fotos de autos, en una sola ventana. Portable, para Windows 10/11 de 64 bits: no se instala nada y la IA corre en tu compu, sin internet.
+**English** · [Español](#español) · [Ubuntu version and source code](https://github.com/mgrillo9/catedratico3puertas-ubuntu)
+
+Three apps for car photos, in a single window. Portable, for 64-bit Windows 10/11: nothing to install. The AI runs on your computer and your photos never leave it. The interface is available in English and Spanish.
+
+- **Chau Patente**: erases license plates from your photos.
+- **Filtrando La Voiture**: sorts car photos from all the others.
+- **Late, Nola**: finds duplicate files.
+
+> This is a pre-release: use copies of your photos, not the originals.
+
+## Get started
+
+1. Download `Catedratico3Puertas-…-Windows.zip` from [Releases](https://github.com/mgrillo9/Catedratico3puertas-windows/releases) (about 500 MB). Don't use the "Source code" files or Code > Download ZIP: the AI models may come empty.
+2. Extract **all of it** to a short path, such as `C:\Catedratico`.
+3. Open `Catedratico3Puertas.exe`. The `.exe` files aren't signed: if Windows warns you, click "More info" and then "Run anyway".
+
+If the window doesn't show up, end the program in Task Manager and open it again.
+
+## Report a problem
+
+Run `probar.cmd` and open an [issue](https://github.com/mgrillo9/Catedratico3puertas-windows/issues) with its output. The log, `datos\registro.txt`, also helps. Issues are public and those texts may include your folder names: check them before posting, and don't attach photos with visible plates or faces.
+
+More details in [LEEME.txt](LEEME.txt) (English and Spanish). Third-party licenses: [LICENCIAS.txt](LICENCIAS.txt) and `runtime\share\licenses`.
+
+---
+
+# Español
+
+[English](#catedrático-3-puertas-for-windows-pre-release) · **Español** · [Versión para Ubuntu y código fuente](https://github.com/mgrillo9/catedratico3puertas-ubuntu)
+
+Tres programas para fotos de autos, en una sola ventana. Portable, para Windows 10/11 de 64 bits: no se instala nada. La IA corre en tu compu y las fotos no salen de ahí. La interfaz está en español e inglés.
 
 - **Chau Patente**: borra las patentes de las fotos.
 - **Filtrando La Voiture**: separa las fotos de autos de las demás.
 - **Late, Nola**: encuentra archivos repetidos.
 
-## Cómo probarlo
+> Es una versión preliminar (pre-release): usá copias de tus fotos, no los originales.
 
-1. Bajá el ZIP de [Releases](https://github.com/mgrillo9/Catedratico3puertas-windows/releases) y descomprimilo entero en una ruta corta, como `C:\Catedratico`. No uses Code > Download ZIP: puede traer vacíos los modelos de IA. También podés clonarlo con [Git LFS](https://git-lfs.com) instalado:
+## Cómo empezar
 
-   ```
-   git clone https://github.com/mgrillo9/Catedratico3puertas-windows.git C:\Catedratico
-   ```
+1. Bajá `Catedratico3Puertas-…-Windows.zip` de [Releases](https://github.com/mgrillo9/Catedratico3puertas-windows/releases) (unos 500 MB). No uses los archivos «Source code» ni Code > Download ZIP: los modelos de IA pueden venir vacíos.
+2. Descomprimilo **entero** en una ruta corta, como `C:\Catedratico`.
+3. Abrí `Catedratico3Puertas.exe`. Los `.exe` no están firmados: si Windows avisa, tocá «Más información» y «Ejecutar de todas formas».
 
-2. Abrí `Catedratico3Puertas.exe`. Los `.exe` no están firmados: si Windows avisa, «Más información» > «Ejecutar de todas formas».
-3. Si algo falla, corré `probar.cmd` y mandá esa salida junto con `datos\registro.txt`. El registro puede incluir nombres de tus carpetas.
+Si la ventana no aparece, cerrá el programa desde el Administrador de tareas y volvé a abrirlo.
 
-Es una versión de prueba: usá copias de tus fotos, no los originales.
+## Avisar de un problema
 
-Más detalles en [LEEME.txt](LEEME.txt) (español e inglés). Licencias en [LICENCIAS.txt](LICENCIAS.txt).
+Corré `probar.cmd` y abrí un [issue](https://github.com/mgrillo9/Catedratico3puertas-windows/issues) con lo que muestre. También ayuda el registro, `datos\registro.txt`. Los issues son públicos y esos textos pueden incluir nombres de tus carpetas: revisalos antes de publicarlos, y no adjuntes fotos con patentes o caras a la vista.
+
+Más detalles en [LEEME.txt](LEEME.txt) (español e inglés). Licencias de terceros: [LICENCIAS.txt](LICENCIAS.txt) y `runtime\share\licenses`.
