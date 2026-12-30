@@ -22,7 +22,11 @@ If the window doesn't show up, end the program in Task Manager and open it again
 
 Run `probar.cmd` and open an [issue](https://github.com/mgrillo9/Catedratico3puertas-windows/issues) with its output. The log, `datos\registro.txt`, also helps. Issues are public and those texts may include your folder names: check them before posting, and don't attach photos with visible plates or faces.
 
-More details in [LEEME.txt](LEEME.txt) (English and Spanish). Third-party licenses: [LICENCIAS.txt](LICENCIAS.txt) and `runtime\share\licenses`.
+More details in [LEEME.txt](LEEME.txt) (English and Spanish).
+
+## License
+
+[GPL-3.0](LICENSE.txt): you can use, study, modify and share the suite. If you distribute your own version, you must publish its source code under the same license. The [source code](https://github.com/mgrillo9/catedratico3puertas-ubuntu) is in the Ubuntu repository. The car photos aren't covered by it, and third-party components keep their own licenses: [LICENCIAS.txt](LICENCIAS.txt) and `runtime\share\licenses`.
 
 ---
 
@@ -50,4 +54,8 @@ Si la ventana no aparece, cerrá el programa desde el Administrador de tareas y 
 
 Corré `probar.cmd` y abrí un [issue](https://github.com/mgrillo9/Catedratico3puertas-windows/issues) con lo que muestre. También ayuda el registro, `datos\registro.txt`. Los issues son públicos y esos textos pueden incluir nombres de tus carpetas: revisalos antes de publicarlos, y no adjuntes fotos con patentes o caras a la vista.
 
-Más detalles en [LEEME.txt](LEEME.txt) (español e inglés). Licencias de terceros: [LICENCIAS.txt](LICENCIAS.txt) y `runtime\share\licenses`.
+Más detalles en [LEEME.txt](LEEME.txt) (español e inglés).
+
+## Licencia
+
+[GPL-3.0](LICENSE.txt): podés usar, estudiar, modificar y compartir la suite. Si distribuís una versión propia, tenés que publicar su código fuente con la misma licencia. El [código fuente](https://github.com/mgrillo9/catedratico3puertas-ubuntu) está en el repositorio de Ubuntu. No incluye las fotos de autos, y los componentes de terceros conservan sus propias licencias: [LICENCIAS.txt](LICENCIAS.txt) y `runtime\share\licenses`.
